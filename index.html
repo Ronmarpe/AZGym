@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZ Gym · Fitness Club | Rodríguez de Mendoza</title>
+<meta name="description" content="AZ Gym Fitness Club en Rodríguez de Mendoza, Amazonas. Planes desde S/80, entrenamiento presencial y online con la Coach Zetty. Escríbenos por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800;1,900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --naranja:#FD5F00;
+    --naranja-2:#FF8A3D;
+    --negro:#000;
+    --carbon:#0d0d0d;
+    --gris:#161616;
+    --linea:rgba(255,255,255,.09);
+    --texto:#fff;
+    --suave:rgba(255,255,255,.66);
+    --glow:0 0 22px rgba(253,95,0,.75), 0 0 2px rgba(253,95,0,.9);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--negro);color:var(--texto);font-family:'Poppins',system-ui,sans-serif;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,92%);margin:0 auto}
+  .display{font-family:'Archivo',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.95}
+  .glow{text-shadow:var(--glow)}
+  .naranja{color:var(--naranja)}
+  .kicker{font-size:.78rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--suave)}
+  .kicker::before,.kicker::after{content:"";display:inline-block;width:28px;height:1px;background:var(--naranja);vertical-align:middle;margin:0 12px}
+
+  /* Botón principal */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;font-weight:700;font-size:1.05rem;padding:1.1rem 2rem;border-radius:14px;background:linear-gradient(180deg,var(--naranja-2),var(--naranja));color:#fff;box-shadow:0 10px 40px -10px rgba(253,95,0,.8),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s;cursor:pointer;border:0}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 16px 50px -10px rgba(253,95,0,.95),inset 0 1px 0 rgba(255,255,255,.35)}
+  .btn svg{width:22px;height:22px;flex:none}
+  .btn.full{width:100%}
+  .btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.25);box-shadow:none}
+  .btn.ghost:hover{border-color:var(--naranja);box-shadow:none}
+
+  /* Barra superior */
+  .nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  .nav.solid{background:rgba(0,0,0,.82);backdrop-filter:blur(12px);border-color:var(--linea)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .marca{display:flex;align-items:center;gap:.7rem}
+  .marca .display{font-size:1.6rem}
+  .marca small{font-size:.62rem;font-weight:700;letter-spacing:.12em;background:linear-gradient(90deg,var(--naranja),transparent);padding:.15rem .5rem;text-transform:uppercase}
+  .nav-links{display:flex;gap:1.8rem;font-size:.9rem;color:var(--suave)}
+  .nav-links a:hover{color:#fff}
+  .nav .btn{padding:.6rem 1.1rem;font-size:.88rem;border-radius:10px}
+
+  /* HERO estilo VSL */
+  .hero{position:relative;padding:130px 0 70px;text-align:center;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-20% -10% auto;height:620px;background:radial-gradient(closest-side,rgba(253,95,0,.28),transparent);pointer-events:none}
+  .hero .wrap{position:relative}
+  .hero h1{font-size:clamp(2.6rem,7.2vw,5.6rem);margin:1.2rem 0 1rem}
+  .hero h1 .linea2{display:block}
+  .hero .sub{max-width:640px;margin:0 auto;color:var(--suave);font-size:clamp(1rem,1.6vw,1.15rem)}
+  .video{display:block;position:relative;margin:2.6rem auto 0;max-width:900px;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:1px solid rgba(253,95,0,.35);box-shadow:0 0 0 6px rgba(253,95,0,.06),0 40px 120px -30px rgba(253,95,0,.55);background:#050505}
+  .video img.fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;filter:saturate(.9) contrast(1.1)}
+  .video::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.75))}
+  .video .play{position:absolute;inset:0;z-index:2;display:grid;place-items:center;align-content:center;gap:1rem}
+  .video .boton-play{width:92px;height:92px;border-radius:50%;background:var(--naranja);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(253,95,0,.6);animation:pulso 2s infinite}
+  .video .boton-play svg{width:34px;height:34px;margin-left:5px}
+  .video .etiqueta{font-weight:600;font-size:.95rem;letter-spacing:.04em}
+  .video .subtitulo{position:absolute;z-index:2;left:50%;bottom:7%;transform:translateX(-50%);font-weight:700;font-size:clamp(1rem,2.4vw,1.5rem);white-space:nowrap}
+  @keyframes pulso{0%{box-shadow:0 0 0 0 rgba(253,95,0,.6)}70%{box-shadow:0 0 0 26px rgba(253,95,0,0)}100%{box-shadow:0 0 0 0 rgba(253,95,0,0)}}
+  .hero .cta{margin-top:2.2rem;display:flex;flex-direction:column;align-items:center;gap:1rem}
+  .hero .cta .btn{min-width:min(420px,100%)}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 1.4rem;color:var(--suave);font-size:.9rem}
+  .chips span::before{content:"✓";color:var(--naranja);font-weight:800;margin-right:.45rem}
+
+  /* Cinta */
+  .cinta{background:var(--naranja);transform:rotate(-1.5deg);margin:30px -2% 60px;padding:.9rem 0;overflow:hidden;box-shadow:0 20px 60px -20px rgba(253,95,0,.6)}
+  .cinta .pista{display:flex;width:max-content;animation:correr 28s linear infinite}
+  .cinta span{font-family:'Archivo';font-style:italic;font-weight:900;font-size:1.5rem;text-transform:uppercase;padding:0 1.4rem;white-space:nowrap;color:#000}
+  .cinta span i{font-style:normal;color:#fff}
+  @keyframes correr{to{transform:translateX(-50%)}}
+
+  section{padding:90px 0}
+  .titulo-seccion{text-align:center;margin-bottom:3rem}
+  .titulo-seccion h2{font-size:clamp(2rem,5vw,3.6rem);margin-top:.9rem}
+  .titulo-seccion p{color:var(--suave);max-width:600px;margin:1rem auto 0}
+
+  /* Por qué */
+  .razones{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .razon{background:linear-gradient(180deg,var(--gris),var(--carbon));border:1px solid var(--linea);border-radius:20px;padding:1.8rem 1.5rem;transition:border-color .3s,transform .3s}
+  .razon:hover{border-color:rgba(253,95,0,.5);transform:translateY(-4px)}
+  .razon .icono{width:48px;height:48px;border-radius:12px;background:rgba(253,95,0,.12);display:grid;place-items:center;font-size:1.5rem;margin-bottom:1.2rem}
+  .razon h3{font-size:1.1rem;margin-bottom:.5rem}
+  .razon p{color:var(--suave);font-size:.93rem}
+
+  /* Galería */
+  .galeria{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:240px 240px;gap:1rem}
+  .galeria figure{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--linea)}
+  .galeria figure:first-child{grid-row:span 2}
+  .galeria img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.05);transition:transform .6s,filter .6s}
+  .galeria figure:hover img{transform:scale(1.05);filter:none}
+  .galeria figcaption{position:absolute;left:1rem;bottom:1rem;font-weight:700;font-size:.85rem;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);padding:.35rem .8rem;border-radius:99px;border:1px solid var(--linea)}
+  .galeria figcaption::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--naranja);margin-right:.5rem;vertical-align:middle}
+
+  /* Comunidad */
+  .comunidad{position:relative;overflow:hidden;background:radial-gradient(60% 50% at 15% 20%,rgba(253,95,0,.18),transparent 70%),radial-gradient(50% 45% at 90% 90%,rgba(253,95,0,.12),transparent 70%),#050505;border-block:1px solid var(--linea)}
+  .comunidad-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:3.5rem;align-items:center}
+  .comunidad h2{font-size:clamp(2.2rem,5.4vw,4.2rem);margin:.9rem 0 1.2rem}
+  .comunidad .kicker::before{display:none}
+  .comunidad p.lead{color:var(--suave);font-size:1.05rem;margin-bottom:2rem}
+  .planes-com{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .plan-com{position:relative;border-radius:20px;padding:1.6rem 1.4rem;background:rgba(255,255,255,.03);border:1px solid var(--linea);overflow:hidden;transition:transform .3s,border-color .3s}
+  .plan-com:hover{transform:translateY(-4px);border-color:rgba(253,95,0,.5)}
+  .plan-com:nth-child(2),.plan-com:nth-child(4){transform:translateY(1.6rem)}
+  .plan-com:nth-child(2):hover,.plan-com:nth-child(4):hover{transform:translateY(calc(1.6rem - 4px))}
+  .plan-com .emoji{font-size:2.2rem;margin-bottom:.9rem;display:block}
+  .plan-com small{display:block;color:var(--naranja);font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.3rem}
+  .plan-com h3{font-size:1.12rem;margin-bottom:.4rem}
+  .plan-com p{color:var(--suave);font-size:.9rem}
+  .frase{font-family:'Archivo';font-style:italic;font-weight:900;text-transform:uppercase;font-size:1.25rem;line-height:1.2;border-left:4px solid var(--naranja);padding-left:1rem;margin-bottom:2rem}
+
+  /* Planes */
+  .planes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;align-items:stretch}
+  .plan{position:relative;display:flex;flex-direction:column;background:var(--carbon);border:1px solid var(--linea);border-radius:24px;padding:2.2rem 1.8rem}
+  .plan.top{border:1.5px solid var(--naranja);background:radial-gradient(120% 60% at 50% 0%,rgba(253,95,0,.18),transparent 60%),var(--carbon);box-shadow:0 30px 90px -30px rgba(253,95,0,.6)}
+  .plan .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--naranja);font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:.35rem .9rem;border-radius:99px;white-space:nowrap}
+  .plan h3{font-size:1.05rem;font-weight:700;color:var(--suave);text-transform:uppercase;letter-spacing:.12em}
+  .precio{display:flex;align-items:flex-start;gap:.3rem;margin:1rem 0 .3rem}
+  .precio .moneda{font-weight:700;font-size:1.3rem;margin-top:.6rem}
+  .precio .monto{font-family:'Archivo';font-style:italic;font-weight:900;font-size:4.4rem;line-height:1}
+  .plan .periodo{color:var(--suave);font-size:.9rem;margin-bottom:1.5rem}
+  .plan ul{list-style:none;display:grid;gap:.75rem;margin-bottom:2rem;flex:1}
+  .plan li{display:flex;gap:.7rem;font-size:.95rem}
+  .plan li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:rgba(253,95,0,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FD5F00' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat}
+  .plan .cotiza{font-family:'Archivo';font-style:italic;font-weight:900;font-size:2.6rem;line-height:1.05;margin:1rem 0 .3rem;text-transform:uppercase}
+  .nota{text-align:center;color:var(--suave);font-size:.88rem;margin-top:1.6rem}
+
+  /* Coach */
+  .coach{display:grid;grid-template-columns:1fr 1.1fr;gap:3.5rem;align-items:center}
+  .coach-foto{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;border:1px solid var(--linea)}
+  .coach-foto img{width:100%;height:100%;object-fit:cover}
+  .coach-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.85))}
+  .coach-foto .tag{position:absolute;z-index:2;left:1.4rem;bottom:1.4rem}
+  .coach-foto .tag strong{display:block;font-size:1.35rem}
+  .coach-foto .tag span{color:var(--naranja);font-weight:600;font-size:.9rem}
+  .monograma{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:.6rem;text-align:center;background:radial-gradient(80% 60% at 50% 35%,rgba(253,95,0,.35),transparent 70%),repeating-linear-gradient(135deg,#0b0b0b 0 14px,#101010 14px 28px)}
+  .monograma span{font-size:clamp(3.4rem,9vw,6rem);text-shadow:var(--glow)}
+  .monograma em{font-style:normal;font-weight:700;letter-spacing:.3em;text-transform:uppercase;font-size:.8rem;color:var(--naranja)}
+  .coach h2{font-size:clamp(2rem,4.6vw,3.4rem);margin:.9rem 0 1.2rem}
+  .coach .kicker{display:inline-block}
+  .coach .kicker::before{display:none}
+  .coach p{color:var(--suave);margin-bottom:1.2rem}
+  .pilares{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.6rem 0 2rem}
+  .pilares div{border:1px solid var(--linea);border-radius:14px;padding:1rem 1.1rem;font-weight:600;font-size:.95rem;background:var(--carbon)}
+  .pilares div span{display:block;color:var(--naranja);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.2rem}
+  .botones{display:flex;flex-wrap:wrap;gap:.8rem}
+
+  /* Pasos */
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;counter-reset:paso}
+  .paso{position:relative;padding:2rem 1.6rem;border-radius:20px;border:1px solid var(--linea);background:var(--carbon);overflow:hidden}
+  .paso::before{counter-increment:paso;content:"0" counter(paso);position:absolute;right:-.4rem;top:-1.6rem;font-family:'Archivo';font-style:italic;font-weight:900;font-size:7.5rem;color:rgba(253,95,0,.12)}
+  .paso h3{font-size:1.2rem;margin-bottom:.5rem;position:relative}
+  .paso p{color:var(--suave);font-size:.94rem;position:relative}
+
+  /* Ubicación */
+  .ubicacion{display:grid;grid-template-columns:1fr 1.3fr;gap:1.2rem}
+  .datos{background:var(--carbon);border:1px solid var(--linea);border-radius:24px;padding:2.2rem;display:grid;gap:1.6rem;align-content:start}
+  .dato span{display:block;color:var(--naranja);font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.3rem}
+  .dato strong{font-size:1.1rem;font-weight:600}
+  .dato small{display:block;color:var(--suave);font-size:.9rem}
+  .horario{display:grid;gap:.4rem;font-size:.95rem}
+  .horario div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--linea);padding-bottom:.4rem}
+  .horario .cerrado{color:var(--suave)}
+  .mapa{border-radius:24px;overflow:hidden;border:1px solid var(--linea);min-height:380px;filter:grayscale(1) invert(.92) contrast(.9) hue-rotate(180deg)}
+  .mapa iframe{width:100%;height:100%;min-height:380px;border:0}
+
+  /* FAQ */
+  .faq{max-width:780px;margin:0 auto;display:grid;gap:.8rem}
+  details{background:var(--carbon);border:1px solid var(--linea);border-radius:16px;padding:1.2rem 1.4rem;transition:border-color .3s}
+  details[open]{border-color:rgba(253,95,0,.45)}
+  summary{cursor:pointer;list-style:none;font-weight:600;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--naranja);font-size:1.6rem;font-weight:400;line-height:1;transition:transform .3s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--suave);margin-top:.8rem;font-size:.95rem}
+
+  /* Cierre */
+  .cierre{position:relative;text-align:center;padding:110px 0 120px;overflow:hidden}
+  .cierre::before{content:"";position:absolute;left:50%;top:50%;width:900px;height:900px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(253,95,0,.25),transparent);pointer-events:none}
+  .cierre .wrap{position:relative}
+  .cierre img{width:260px;margin:0 auto 2rem;mix-blend-mode:screen}
+  .cierre h2{font-size:clamp(2.4rem,6.4vw,5rem);margin-bottom:1.2rem}
+  .cierre p{color:var(--suave);max-width:560px;margin:0 auto 2.2rem}
+
+  footer{border-top:1px solid var(--linea);padding:2.2rem 0 6rem;color:var(--suave);font-size:.88rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+  footer .redes{display:flex;gap:1.2rem}
+  footer a:hover{color:var(--naranja)}
+
+  /* WhatsApp flotante */
+  .flotante{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .2s}
+  .flotante:hover{transform:scale(1.08)}
+  .flotante svg{width:32px;height:32px}
+
+  /* Animación de entrada */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  @media (max-width:960px){
+    .comunidad-grid{grid-template-columns:1fr}
+    .razones{grid-template-columns:1fr 1fr}
+    .planes{grid-template-columns:1fr;max-width:460px;margin:0 auto}
+    .plan.top{order:-1}
+    .coach,.ubicacion{grid-template-columns:1fr}
+    .coach-foto{max-width:460px;margin:0 auto;width:100%}
+    .pasos{grid-template-columns:1fr}
+    .nav-links{display:none}
+  }
+  @media (max-width:620px){
+    .planes-com{grid-template-columns:1fr}
+    .plan-com:nth-child(n){transform:none}
+    section{padding:70px 0}
+    .hero{padding-top:110px}
+    .razones{grid-template-columns:1fr}
+    .galeria{grid-template-columns:1fr 1fr;grid-template-rows:200px 150px 150px}
+    .galeria figure:first-child{grid-column:span 2;grid-row:auto}
+    .pilares{grid-template-columns:1fr}
+    .video{border-radius:16px}
+    .video .boton-play{width:72px;height:72px}
+    .nav .btn span{display:none}
+    .cinta span{font-size:1.15rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- Barra superior -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#inicio" class="marca">
+      <span class="display glow">AZ GYM</span>
+      <small>Fitness Club</small>
+    </a>
+    <nav class="nav-links">
+      <a href="#por-que">El gym</a>
+      <a href="#comunidad">Comunidad</a>
+      <a href="#planes">Planes</a>
+      <a href="#online">Online</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+    <a class="btn wa" data-msg="Hola AZ Gym 👋 Quiero información sobre los planes." href="#">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.9 1.9 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8m8.4-18.2C18.1 1.3 15.1 0 12 0 5.5 0 .2 5.3.2 11.8c0 2.1.5 4.1 1.6 5.9L.1 24l6.4-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.3"/></svg>
+      <span>Escríbenos</span>
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <p class="kicker reveal">Rodríguez de Mendoza · Amazonas</p>
+    <h1 class="display reveal">
+      Entrena fuerte.
+      <span class="linea2">Vive <span class="naranja glow">mejor.</span></span>
+    </h1>
+    <p class="sub reveal">Un gimnasio hecho con 🧡 para que empieces hoy: pesas, cardio y comunidad de lunes a sábado. Y si no puedes venir, entrena <strong style="color:#fff">online con la Coach Zetty</strong>.</p>
+
+    <!-- Video de presentación (VSL). Reemplazar por el video real del gym. -->
+    <a class="video reveal" href="https://www.instagram.com/azgym_fitnessclub/" target="_blank" rel="noopener" aria-label="Ver video de AZ Gym">
+      <img class="fondo" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=70" alt="">
+      <div class="play">
+        <div class="boton-play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="etiqueta">Conoce AZ Gym en 60 segundos</div>
+      </div>
+      <div class="subtitulo display glow">“Tu mejor versión empieza aquí”</div>
+    </a>
+
+    <div class="cta reveal">
+      <a class="btn wa" data-msg="Hola AZ Gym 👋 Quiero cotizar un plan." href="#">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.9 1.9 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8m8.4-18.2C18.1 1.3 15.1 0 12 0 5.5 0 .2 5.3.2 11.8c0 2.1.5 4.1 1.6 5.9L.1 24l6.4-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.3"/></svg>
+        Cotizar mi plan por WhatsApp
+      </a>
+      <div class="chips">
+        <span>Desde S/80 al mes</span>
+        <span>Lunes a sábado</span>
+        <span>Presencial y online</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Cinta animada -->
+<div class="cinta" aria-hidden="true">
+  <div class="pista">
+    <span>Pesas <i>✦</i></span><span>Cardio <i>✦</i></span><span>Funcional <i>✦</i></span><span>Movilidad <i>✦</i></span><span>Comunidad <i>✦</i></span><span>Zona Recarga <i>✦</i></span><span>Coach online <i>✦</i></span>
+    <span>Pesas <i>✦</i></span><span>Cardio <i>✦</i></span><span>Funcional <i>✦</i></span><span>Movilidad <i>✦</i></span><span>Comunidad <i>✦</i></span><span>Zona Recarga <i>✦</i></span><span>Coach online <i>✦</i></span>
+  </div>
+</div>
+
+<!-- Por qué AZ Gym -->
+<section id="por-que">
+  <div class="wrap">
+    <div class="titulo-seccion reveal">
+      <p class="kicker">Por qué AZ Gym</p>
+      <h2 class="display">Más que un gym, <span class="naranja glow">una comunidad</span></h2>
+      <p>Promovemos el deporte y una vida saludable en Rodríguez de Mendoza. Aquí nadie entrena solo.</p>
+    </div>
+    <div class="razones">
+      <div class="razon reveal"><div class="icono">🏋️</div><h3>Equipos para todo</h3><p>Zona de pesas, máquinas y cardio para trabajar fuerza, resistencia y figura.</p></div>
+      <div class="razon reveal"><div class="icono">🧡</div><h3>Ambiente que motiva</h3><p>Un espacio hecho con cariño, donde te reciben por tu nombre y te empujan a seguir.</p></div>
+      <div class="razon reveal"><div class="icono">🧘</div><h3>Movimiento consciente</h3><p>Acompañamiento de la Coach Zetty en movilidad y bienestar integral.</p></div>
+      <div class="razon reveal"><div class="icono">⚡</div><h3>Zona Recarga</h3><p>Recupera energía antes y después de entrenar, sin salir del gym.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Galería (fotos de muestra: reemplazar por fotos reales del gym) -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="galeria reveal">
+      <figure><img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1200&q=70" alt="Zona de máquinas" loading="lazy"><figcaption>Zona de máquinas</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=70" alt="Pesas" loading="lazy"><figcaption>Pesas</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=700&q=70" alt="Funcional" loading="lazy"><figcaption>Funcional</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=70" alt="Movilidad" loading="lazy"><figcaption>Movilidad</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=70" alt="Comunidad" loading="lazy"><figcaption>Comunidad</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Comunidad -->
+<section class="comunidad" id="comunidad">
+  <div class="wrap comunidad-grid">
+    <div class="reveal">
+      <p class="kicker">Comunidad AZ</p>
+      <h2 class="display">No solo entrenas. <span class="naranja glow">Entras a un círculo.</span></h2>
+      <p class="lead">Al inscribirte en AZ Gym te unes a una comunidad que entrena junta y también comparte fuera del gym. Nuevos amigos, planes distintos y gente que te motiva a no rendirte.</p>
+      <p class="frase">“Un ambiente hecho con <span class="naranja">🧡</span>”</p>
+      <a class="btn wa" data-msg="Hola AZ Gym 👋 Quiero ser parte de la comunidad AZ." href="#">Quiero ser parte</a>
+    </div>
+    <div class="planes-com">
+      <div class="plan-com reveal"><span class="emoji">⛰️</span><small>Domingos</small><h3>Caminatas al cerro</h3><p>Salidas en grupo para mover el cuerpo, respirar aire puro y disfrutar Mendoza.</p></div>
+      <div class="plan-com reveal"><span class="emoji">🍽️</span><small>Compartir</small><h3>Cenas y reuniones</h3><p>Porque una comunidad también se arma alrededor de una buena mesa.</p></div>
+      <div class="plan-com reveal"><span class="emoji">🤝</span><small>Día a día</small><h3>Entrenas acompañado</h3><p>Siempre hay alguien que te saluda, te anima y te empuja a dar una más.</p></div>
+      <div class="plan-com reveal"><span class="emoji">🏆</span><small>Logros</small><h3>Celebramos tu avance</h3><p>Cada meta cumplida se celebra en grupo. Aquí tus logros se notan.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Planes -->
+<section id="planes">
+  <div class="wrap">
+    <div class="titulo-seccion reveal">
+      <p class="kicker">Planes</p>
+      <h2 class="display">Elige tu plan y <span class="naranja glow">empieza hoy</span></h2>
+      <p>Precios claros, sin complicaciones. Escríbenos y te ayudamos a elegir el que va contigo.</p>
+    </div>
+
+    <div class="planes">
+      <div class="plan reveal">
+        <h3>Interdiario</h3>
+        <div class="precio"><span class="moneda">S/</span><span class="monto">80</span></div>
+        <div class="periodo">al mes · días alternos</div>
+        <ul>
+          <li>Entrena 3 días por semana</li>
+          <li>Acceso a pesas, máquinas y cardio</li>
+          <li>Ideal para empezar o mantenerte</li>
+          <li>Acceso a la comunidad AZ</li>
+        </ul>
+        <a class="btn ghost full wa" data-msg="Hola AZ Gym 👋 Me interesa el plan Interdiario (S/80)." href="#">Quiero este plan</a>
+      </div>
+
+      <div class="plan top reveal">
+        <div class="badge">El más elegido</div>
+        <h3>Mes completo</h3>
+        <div class="precio"><span class="moneda">S/</span><span class="monto naranja glow">110</span></div>
+        <div class="periodo">al mes · todos los días</div>
+        <ul>
+          <li>Entrena de lunes a sábado, sin límite</li>
+          <li>Acceso total a todas las zonas</li>
+          <li>El mejor precio por día de entrenamiento</li>
+          <li>Acceso a la comunidad AZ: caminatas, cenas y más</li>
+          <li>Para quienes van en serio con sus metas</li>
+        </ul>
+        <a class="btn full wa" data-msg="Hola AZ Gym 👋 Me interesa el plan Mes completo (S/110)." href="#">Quiero este plan</a>
+      </div>
+
+      <div class="plan reveal">
+        <h3>Online con Coach Zetty</h3>
+        <div class="cotiza">A tu <span class="naranja">medida</span></div>
+        <div class="periodo">desde cualquier lugar</div>
+        <ul>
+          <li>Rutina personalizada según tu objetivo</li>
+          <li>Movilidad consciente y bienestar integral</li>
+          <li>Seguimiento directo con la coach</li>
+        </ul>
+        <a class="btn ghost full wa" data-msg="Hola 👋 Quiero cotizar el entrenamiento online con la Coach Zetty." href="#">Cotizar online</a>
+      </div>
+    </div>
+    <p class="nota reveal">Domingos cerrado. Pregunta por WhatsApp por promociones y planes para dos.</p>
+  </div>
+</section>
+
+<!-- Coach Zetty -->
+<section id="online">
+  <div class="wrap coach">
+    <div class="coach-foto reveal">
+      <!-- Cuando tengas la foto de Zetty: pon aquí <img src="fotos/zetty.jpg" alt="Coach Zetty"> y borra el monograma -->
+      <div class="monograma" aria-hidden="true"><span class="display">ZETTY</span><em>Movimiento<br>Consciente</em></div>
+      <div class="tag"><strong>Zetty Ascencio</strong><span>Coach · Movimiento Consciente</span></div>
+    </div>
+    <div class="reveal">
+      <p class="kicker">Entrenamiento online</p>
+      <h2 class="display">Entrena con la <span class="naranja glow">Coach Zetty</span> desde casa</h2>
+      <p>¿No puedes venir al gym todos los días? Zetty te arma un plan a tu medida y te acompaña en el proceso, estés donde estés.</p>
+      <p>Su enfoque: moverte mejor, sin dolor y con constancia. Fuerza, movilidad y bienestar integral en un solo plan.</p>
+      <div class="pilares">
+        <div><span>01</span>Movilidad consciente</div>
+        <div><span>02</span>Fuerza y tonificación</div>
+        <div><span>03</span>Bienestar integral</div>
+        <div><span>04</span>Seguimiento cercano</div>
+      </div>
+      <div class="botones">
+        <a class="btn wa" data-msg="Hola 👋 Quiero entrenar online con la Coach Zetty." href="#">Quiero entrenar online</a>
+        <a class="btn ghost" href="https://www.instagram.com/zetty.ascencio/" target="_blank" rel="noopener">Ver su Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Cómo empezar -->
+<section>
+  <div class="wrap">
+    <div class="titulo-seccion reveal">
+      <p class="kicker">Así de fácil</p>
+      <h2 class="display">Empieza en <span class="naranja glow">3 pasos</span></h2>
+    </div>
+    <div class="pasos">
+      <div class="paso reveal"><h3>Escríbenos</h3><p>Mándanos un mensaje por WhatsApp y cuéntanos tu objetivo.</p></div>
+      <div class="paso reveal"><h3>Elige tu plan</h3><p>Interdiario, mes completo u online. Te ayudamos a decidir.</p></div>
+      <div class="paso reveal"><h3>Ven a entrenar</h3><p>Llega a Jr. Amazonas 222 y empieza. El primer paso es el más importante.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Ubicación -->
+<section id="ubicacion">
+  <div class="wrap">
+    <div class="titulo-seccion reveal">
+      <p class="kicker">Ubicación</p>
+      <h2 class="display">Te esperamos en <span class="naranja glow">Mendoza</span></h2>
+    </div>
+    <div class="ubicacion">
+      <div class="datos reveal">
+        <div class="dato"><span>Dirección</span><strong>Jr. Amazonas 222</strong><small>Rodríguez de Mendoza, Amazonas</small></div>
+        <div class="dato"><span>WhatsApp</span><strong class="tel"></strong></div>
+        <div class="dato">
+          <span>Horario</span>
+          <div class="horario">
+            <div><b>Lunes a sábado</b><em style="font-style:normal">Abierto</em></div>
+            <div class="cerrado"><b>Domingo</b><em style="font-style:normal">Cerrado</em></div>
+          </div>
+        </div>
+        <a class="btn full" href="https://www.google.com/maps/search/?api=1&query=Jr.+Amazonas+222,+Mendoza,+Rodr%C3%ADguez+de+Mendoza,+Amazonas,+Per%C3%BA" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+      <div class="mapa reveal">
+        <iframe title="Mapa AZ Gym" loading="lazy" src="https://www.google.com/maps?q=Jr.+Amazonas+222,+Mendoza,+Rodr%C3%ADguez+de+Mendoza,+Amazonas,+Per%C3%BA&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Preguntas frecuentes -->
+<section>
+  <div class="wrap">
+    <div class="titulo-seccion reveal">
+      <p class="kicker">Preguntas frecuentes</p>
+      <h2 class="display">¿Tienes <span class="naranja glow">dudas?</span></h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>¿Qué días abre el gimnasio?</summary><p>Abrimos de lunes a sábado. Los domingos el gimnasio está cerrado para descanso.</p></details>
+      <details><summary>¿Qué significa el plan interdiario?</summary><p>Entrenas día por medio (por ejemplo lunes, miércoles y viernes) por S/80 al mes. Si quieres venir todos los días, el plan Mes completo es de S/110.</p></details>
+      <details><summary>Nunca he ido a un gimnasio, ¿puedo empezar?</summary><p>¡Claro! Te orientamos desde el primer día para que entrenes con confianza y a tu ritmo.</p></details>
+      <details><summary>¿Cómo funciona el entrenamiento online?</summary><p>La Coach Zetty te arma un plan personalizado según tu objetivo y te hace seguimiento a distancia. Escríbenos y te contamos los detalles y precios.</p></details>
+      <details><summary>¿Qué es la comunidad AZ?</summary><p>Es el grupo de personas que entrenan en AZ Gym. Además de entrenar juntos, organizamos planes como caminatas al cerro los domingos y cenas para compartir. Al inscribirte ya eres parte.</p></details>
+      <details><summary>¿Cómo me inscribo?</summary><p>Escríbenos por WhatsApp, elige tu plan y ven al gym en Jr. Amazonas 222. Así de simple.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Cierre -->
+<section class="cierre">
+  <div class="wrap reveal">
+    <img src="marca/logo.png" alt="AZ Gym Fitness Club">
+    <h2 class="display">Tu mejor versión <span class="naranja glow">empieza hoy</span></h2>
+    <p>No esperes al lunes. Escríbenos ahora y te ayudamos a elegir tu plan.</p>
+    <a class="btn wa" data-msg="Hola AZ Gym 👋 ¡Quiero empezar a entrenar!" href="#">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.9 1.9 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8m8.4-18.2C18.1 1.3 15.1 0 12 0 5.5 0 .2 5.3.2 11.8c0 2.1.5 4.1 1.6 5.9L.1 24l6.4-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.3"/></svg>
+      Quiero empezar ahora
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="anio"></span> AZ Gym Fitness Club · Rodríguez de Mendoza, Amazonas</span>
+    <div class="redes">
+      <a href="https://www.instagram.com/azgym_fitnessclub/" target="_blank" rel="noopener">Instagram AZ Gym</a>
+      <a href="https://www.instagram.com/zetty.ascencio/" target="_blank" rel="noopener">Coach Zetty</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Botón flotante de WhatsApp -->
+<a class="flotante wa" data-msg="Hola AZ Gym 👋 Quiero información." href="#" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.9 1.9 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8m8.4-18.2C18.1 1.3 15.1 0 12 0 5.5 0 .2 5.3.2 11.8c0 2.1.5 4.1 1.6 5.9L.1 24l6.4-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.3"/></svg>
+</a>
+
+<script>
+  // ⚙️ Número de WhatsApp (Perú +51). Cambiar aquí si hace falta.
+  const WHATSAPP = "51949722191";
+
+  document.querySelectorAll('.wa').forEach(a => {
+    const msg = a.dataset.msg || "Hola AZ Gym 👋";
+    a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    a.target = "_blank"; a.rel = "noopener";
+  });
+  const local = WHATSAPP.replace(/^51/, "");
+  document.querySelectorAll('.tel').forEach(el => el.textContent = local.replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3"));
+  document.getElementById('anio').textContent = new Date().getFullYear();
+
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 30), {passive:true});
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
